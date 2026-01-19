@@ -1,4 +1,4 @@
-import db from './database.js';
+import db from "./database.js";
 
 // Cria a tabela users se não existir
 const createUsersTable = `
@@ -14,6 +14,6 @@ const createUsersTable = `
 
 db.exec(createUsersTable);
 
-console.log('✅ Tabela users criada/verificada');
+// console.log('✅ Tabela users criada/verificada');
 
 export default db;
