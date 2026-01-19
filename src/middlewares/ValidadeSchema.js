@@ -12,8 +12,8 @@ export function validadeSchema(schema) {
       if (error instanceof ZodError) {
         console.log("ZodError issues:", error.issues);
         return res.status(400).json({
-          errors: error.issues.map((issue, index) => ({
-            name: issue.path[index],
+          errors: error.issues.map((issue) => ({
+            name: issue.path[0],
             message: issue.message,
           })),
         });
