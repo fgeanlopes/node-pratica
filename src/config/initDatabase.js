@@ -1,19 +1,22 @@
-import db from "./database.js";
+import { Sequelize } from "sequelize";
+import dotenv from "dotenv";
 
-// Cria a tabela users se não existir
-const createUsersTable = `
-  CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    email TEXT,
-    phone INTEGER NOT NULL,
-    address TEXT,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-  )
-`;
+dotenv.config();
+const sequelize = new Sequelize(
+  process.env.DB_NAME,
+  process.env.DB_USER,
+  process.env.DB_PASSWORD,
+  {
+    host: process.env.DB_HOST,
+    dialect: "mysql",
+  },
+);
 
-db.exec(createUsersTable);
+try {
+  await sequelize.authenticate();
+  console.log("Connection has been established successfully.");
+} catch (error) {
+  console.error("Unable to connect to the database:", error);
+}
 
-// console.log('✅ Tabela users criada/verificada');
-
-export default db;
+export default sequelize;
