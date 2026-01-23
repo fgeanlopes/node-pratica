@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import routes from "./routes/users.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
-import sequelize from "./config/database.js";
+import sequelize from "./config/sequelize.js";
 
 const app = express();
 

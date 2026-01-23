@@ -1,7 +1,7 @@
 import { createUserRepository } from "../repository/user.js";
 
-export function createUserService(data) {
-  const user = createUserRepository(data);
+export async function createUserService(data) {
+  const user = await createUserRepository(data);
   return {
     ...user,
     message: "Usuário criado com sucesso",

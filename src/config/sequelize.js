@@ -1,5 +1,6 @@
 import { Sequelize } from "sequelize";
 import dotenv from "dotenv";
+import { logger } from "../infra/logger.js";
 
 dotenv.config();
 const sequelize = new Sequelize(
@@ -14,9 +15,9 @@ const sequelize = new Sequelize(
 
 try {
   await sequelize.authenticate();
-  console.log("Connection has been established successfully.");
+  logger.info("Connection has been established successfully.");
 } catch (error) {
-  console.error("Unable to connect to the database:", error);
+  logger.error(error, "Unable to connect to the database");
 }
 
 export default sequelize;

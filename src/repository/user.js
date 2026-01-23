@@ -1,6 +1,12 @@
-import User from "../models/user";
+import User from "../models/user.js";
+import { logger } from "../infra/logger.js";
 
 export async function createUserRepository(data) {
-  const user = await User.create(data);
-  return user.toJSON();
+  try {
+    const user = await User.create(data);
+    return user.toJSON();
+  } catch (error) {
+    logger.error(error, "Error in createUser repository");
+    throw error;
+  }
 }
