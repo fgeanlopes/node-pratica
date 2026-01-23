@@ -1,5 +1,6 @@
 import { logger } from "../infra/logger.js";
 import { createUserService } from "../services/user.js";
+import { getErrorStatus, getErrorMessage } from "../utils/errorHandler.js";
 
 export async function createUser(req, res) {
   try {
@@ -8,6 +9,8 @@ export async function createUser(req, res) {
     return res.status(201).json(result);
   } catch (error) {
     logger.error(error, "Error in createUser controller");
-    return res.status(403).json({ error: error.message });
+    const status = getErrorStatus(error);
+    const message = getErrorMessage(error);
+    return res.status(status).json({ error: message });
   }
 }
