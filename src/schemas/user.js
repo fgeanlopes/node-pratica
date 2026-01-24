@@ -11,7 +11,6 @@ const userSchema = z.object({
   email: z.string().email("Email inválido"),
   phone: z.string().min(10, "Telefone deve ter pelo menos 10 caracteres"),
   address: z.string().min(8, "Endereço deve ser preenchido"),
-  password: z.string().min(6, "Senha deve ter pelo menos 6 caracteres"),
 });
 
 const createUserSchema = userSchema;
