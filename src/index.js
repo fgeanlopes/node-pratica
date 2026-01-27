@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express from "express";
-import routes from "./routes/users.js";
+import routes from "./routes/index.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import sequelize from "./config/sequelize.js";
 import { logger } from "./infra/logger.js";
@@ -8,8 +8,11 @@ import { logger } from "./infra/logger.js";
 const app = express();
 
 app.use(express.json());
-app.use(routes);
+app.use("/api/v1", routes);
 app.use(errorHandler);
+
+// Global health check (fora do /api)
+app.get("/health", (req, res) => res.json({ message: "Hello word backender" }));
 
 // ...
 await sequelize.sync(); // Cria tabelas se não existirem

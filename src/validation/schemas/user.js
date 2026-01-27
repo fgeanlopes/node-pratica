@@ -19,4 +19,4 @@ const updateUserSchema = userSchema.partial().extend({
   id: z.number(),
 });
 
-export { userSchema, createUserSchema, updateUserSchema };
+export { createUserSchema, updateUserSchema };
